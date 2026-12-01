@@ -98,7 +98,11 @@ const HexInput = ({ defaultBase = 10, floatingLabel, value = 0, inline = false, 
     }
 
     if (onKeyDown) {
-      onKeyDown(event);
+      onKeyDown(
+        Object.assign(
+          event, { target: Object.assign(event.target, { value: val }) }
+        )
+      );
     }
   }
 
