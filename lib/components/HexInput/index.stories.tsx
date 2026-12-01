@@ -49,3 +49,9 @@ export const MinMaxAndStep: Story = {
     step: 8
   }
 }
+
+export const OnChangeHandler: Story = {
+  args: {
+    onChange: (event) => console.log("STORY CHANGE", event.target.value)
+  }
+}
