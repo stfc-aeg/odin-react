@@ -37,6 +37,13 @@ const meta = {
       control: {
         type: "text"
       }
+    },
+    additional: {
+      table: {
+        type: {
+          summary: "ReactNode"
+      }
+      }
     }
   },
   render: (args) => {
@@ -117,19 +124,9 @@ export const MultiplePages: Story = {
  * Care should be taken to ensure this doesn't take up so much space that the Page Navigation becomes unusable.
  * Limit what's added to the Nav Bar to small, important things, such as single buttons or informational labels.
  */
-export const AdditionComponent: Story = {
+export const AddedComponent: Story = {
   args: {
-    navLinks: [
-      "Page One",
-      "Page Two",
-      "Page 3",
-      {
-        "Page Dropdown": [
-          "Page 4a", "Page 4b"
-        ]
-      }
-    ],
-    custom_component: (
+    additional: (
       <ButtonGroup>
         <Button>Additional Button</Button>
         <Button variant='danger'>Second Button</Button>

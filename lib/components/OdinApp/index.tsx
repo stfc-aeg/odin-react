@@ -34,7 +34,7 @@ interface OdinAppProps extends PropsWithChildren {
   /** URL to custom icon*/
   custom_icon?: string;
   /** Custom addition to the Nav Bar, for buttons or displays that should be available on every page */
-  custom_component?: React.ReactNode;
+  additional?: React.ReactNode;
 }
 
 
@@ -260,7 +260,7 @@ const ScrollableNavList = ({ navLinks }: ScrollableNavListProps) => {
  
  */
 const OdinApp = (
-  { title = "Odin", navLinks, icon_marginLeft = "5px", icon_marginRight = "10px", custom_icon, custom_component, children }: OdinAppProps
+  { title = "Odin", navLinks, icon_marginLeft = "5px", icon_marginRight = "10px", custom_icon, additional, children }: OdinAppProps
 ) => {
   const [iconHover, changeIconHover] = useState(false);
 
@@ -325,9 +325,9 @@ const OdinApp = (
           </Navbar.Brand>
           <ScrollableNavList navLinks={navLinks} />
           <div className='me-auto' />
-          {custom_component &&
+          {additional &&
             <div>
-              {custom_component}
+              {additional}
             </div>
           }
           {errors.length > 0 &&
