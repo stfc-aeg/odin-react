@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { OdinApp } from './index';
-import { Container } from 'react-bootstrap';
+import { Button, ButtonGroup, Container } from 'react-bootstrap';
 
 import TestImg from '../../assets/testImage.png';
 
-const AppPage = ({title="Test Page"}) => {
+const AppPage = ({ title = "Test Page" }) => {
   return (
     <Container>
       <h1>{title}</h1>
@@ -19,10 +19,9 @@ const meta = {
   component: OdinApp,
   args: {
     title: "Odin Storybook",
-    navLinks: ["Home"]
   },
   argTypes: {
-    navLinks : {
+    navLinks: {
       table: {
         type: {
           detail: "List of strings and/or objects of {title, [links]} for dropdowns."
@@ -109,5 +108,32 @@ export const MultiplePages: Story = {
         <AppPage title='Page Four B' />
       </OdinApp>
     )
+  }
+}
+
+/**
+ * Additional components can be added to the Nav Bar, to provide controls or information that should be visible on every page
+ * 
+ * Care should be taken to ensure this doesn't take up so much space that the Page Navigation becomes unusable.
+ * Limit what's added to the Nav Bar to small, important things, such as single buttons or informational labels.
+ */
+export const AdditionComponent: Story = {
+  args: {
+    navLinks: [
+      "Page One",
+      "Page Two",
+      "Page 3",
+      {
+        "Page Dropdown": [
+          "Page 4a", "Page 4b"
+        ]
+      }
+    ],
+    custom_component: (
+      <ButtonGroup>
+        <Button>Additional Button</Button>
+        <Button variant='danger'>Second Button</Button>
+        <Button>Additional Button</Button>
+      </ButtonGroup>)
   }
 }
