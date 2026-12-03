@@ -13,7 +13,7 @@ const config: StorybookConfig = {
     "@storybook/addon-a11y",
     "@storybook/addon-docs",
     "@storybook/addon-themes",
-    "storybook-dark-mode"
+    // "storybook-dark-mode"
   ],
   framework: {
     name: "@storybook/react-vite",
@@ -24,6 +24,7 @@ const config: StorybookConfig = {
   staticDirs: ["../public"],
   core: {
     disableTelemetry: true
-  }
+  },
+  storySorts: [{ order: ["Welcome to Odin React", "Getting Started", "Using Adapter Endpoints", "Layout and Styling", "*", "Frequently Asked Questions"] }]
 };
 export default config;

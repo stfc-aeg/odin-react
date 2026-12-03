@@ -1,6 +1,5 @@
 import type { Preview } from '@storybook/react-vite';
 import { themes } from 'storybook/theming';
-import { useDarkMode } from 'storybook-dark-mode';
 import { DocsContainer } from '@storybook/addon-docs/blocks';
 import { http, HttpResponse, passthrough } from 'msw';
 import { initialize, mswLoader } from 'msw-storybook-addon';
@@ -31,7 +30,7 @@ initialize({
 const ThemedDocsContainer: typeof DocsContainer = (props) => {
 
   return (
-    <DocsContainer {...props} theme={useDarkMode() ? themes.dark : themes.light} />
+    <DocsContainer {...props} />
   )
 }
 
@@ -67,7 +66,7 @@ const preview: Preview = {
       ]
     },
     docs: {
-      container: ThemedDocsContainer,
+      theme: themes.dark,
       codePanel: true,
       source: {
         language: "tsx",
@@ -98,23 +97,10 @@ const preview: Preview = {
     },
     backgrounds: {
       disable: true
-    },
-    options: {
-      storySort: {
-        // define order of the docs in the sidebar
-        order: [
-          "Welcome to Odin React", "Getting Started", "Using Adapter Endpoints",
-          "Layout and Styling", "*", "Frequently Asked Questions"
-        ]
-      }
     }
   },
   decorators: [
     (Story) => {
-      const isDarkMode = useDarkMode();
-      useEffect(() => document.documentElement?.setAttribute(
-        "data-bs-theme", isDarkMode ? "dark" : "light"
-      ))
       return (
           <OdinErrorContext>
             <Story />
