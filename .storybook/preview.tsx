@@ -1,4 +1,4 @@
-import type { Preview } from '@storybook/react-vite';
+import { definePreview } from "@storybook/react-vite";
 import { themes } from 'storybook/theming';
 import { DocsContainer } from '@storybook/addon-docs/blocks';
 import { http, HttpResponse, passthrough } from 'msw';
@@ -10,6 +10,9 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import type { ParamNode } from '../lib/components/AdapterEndpoint';
 import { useEffect } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import addonA11y from "@storybook/addon-a11y";
+import addonDocs from "@storybook/addon-docs";
+import addonThemes from "@storybook/addon-themes";
 
 
 /*
@@ -34,7 +37,7 @@ const ThemedDocsContainer: typeof DocsContainer = (props) => {
   )
 }
 
-const preview: Preview = {
+export default definePreview({
   parameters: {
     controls: {
       matchers: {
@@ -69,35 +72,30 @@ const preview: Preview = {
       theme: themes.dark,
       codePanel: true,
       source: {
-        language: "tsx",
-        transform: async (source: string) => {
-
-          if (source.includes("args: {")) {
-            return "INVALID";
-          }
-
-          const prettier = await import('prettier/standalone');
-          const prettierPluginBabel = await import('prettier/plugins/babel');
-          const prettierPluginEstree = await import('prettier/plugins/estree');
-
-          return prettier.format(source,
-            {
-              parser: 'babel-ts',
-              plugins: [prettierPluginBabel, prettierPluginEstree],
-              printWidth: 100,
-              objectWrap: "collapse"
-            }
-          )
-        }
+        excludeDecorators: false
       }
+      //   language: "tsx",
+      //   transform: async (source: string) => {
+
+      //     if (source.includes("args: {")) {
+      //       return "INVALID";
+      //     }
+
+      //     const prettier = await import('prettier/standalone');
+      //     const prettierPluginBabel = await import('prettier/plugins/babel');
+      //     const prettierPluginEstree = await import('prettier/plugins/estree');
+
+      //     return prettier.format(source,
+      //       {
+      //         parser: 'babel-ts',
+      //         plugins: [prettierPluginBabel, prettierPluginEstree],
+      //         printWidth: 100,
+      //         objectWrap: "collapse"
+      //       }
+      //     )
+      //   }
+      // }
     },
-    darkMode: {
-      stylePreview: true,
-      classTarget: "html"
-    },
-    backgrounds: {
-      disable: true
-    }
   },
   decorators: [
     (Story) => {
@@ -109,7 +107,6 @@ const preview: Preview = {
     }
   ],
   tags: ['autodocs'],
-  loaders: [mswLoader]
-};
-
-export default preview;
+  loaders: [mswLoader],
+  addons: [addonA11y(), addonDocs(), addonThemes()]
+});

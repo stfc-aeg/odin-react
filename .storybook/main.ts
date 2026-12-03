@@ -1,6 +1,5 @@
-import type { StorybookConfig } from '@storybook/react-vite';
-
-const config: StorybookConfig = {
+import { defineMain } from "@storybook/react-vite/node";
+export default defineMain({
   stories: [
     "../docs/Introduction.mdx", // default page
     "../docs/*.mdx",
@@ -25,6 +24,8 @@ const config: StorybookConfig = {
   core: {
     disableTelemetry: true
   },
+  docs: {
+    docsMode: true,
+  },
   storySorts: [{ order: ["Welcome to Odin React", "Getting Started", "Using Adapter Endpoints", "Layout and Styling", "*", "Frequently Asked Questions"] }]
-};
-export default config;
+});
