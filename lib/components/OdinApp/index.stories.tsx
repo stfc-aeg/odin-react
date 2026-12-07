@@ -92,7 +92,7 @@ export const CustomIcon: Story = {
  * An App can have multiple Pages. The order of pages given as children
  * should match with the order of the links provided by the navLinks prop
  */
-export const MultiplePages: Story = {
+export const MultiplePages: meta.story({
   args: {
     navLinks: [
       "Page One",
@@ -116,7 +116,7 @@ export const MultiplePages: Story = {
       </OdinApp>
     )
   }
-}
+})
 
 /**
  * Additional components can be added to the Nav Bar, to provide controls or information that should be visible on every page
@@ -124,7 +124,7 @@ export const MultiplePages: Story = {
  * Care should be taken to ensure this doesn't take up so much space that the Page Navigation becomes unusable.
  * Limit what's added to the Nav Bar to small, important things, such as single buttons or informational labels.
  */
-export const AddedComponent: Story = {
+export const AddedComponent: Meta.story({
   args: {
     additional: (
       <ButtonGroup>
@@ -133,4 +133,4 @@ export const AddedComponent: Story = {
         <Button>Additional Button</Button>
       </ButtonGroup>)
   }
-}
+})
