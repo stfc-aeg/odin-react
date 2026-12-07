@@ -1,25 +1,21 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from "../../../.storybook/preview";
 
 import { HexInput } from './index';
 import { InputGroup } from 'react-bootstrap';
 
-const meta = {
+const meta = preview.meta({
   component: HexInput,
   args: {
     value: 250,
     defaultBase: 16
   }
-} satisfies Meta<typeof HexInput>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /** Default useage of the HexInput Component */
-export const Default: Story = {};
+export const Default = meta.story({});
 
 /** The Inline property can be used to render as part of a parent InputGroup */
-export const Inline: Story = {
+export const Inline = meta.story({
   args: {
     inline: true
   },
@@ -30,28 +26,28 @@ export const Inline: Story = {
         <HexInput {...args} />
       </InputGroup>)
   }
-}
+});
 
 /** Because of the way the HexInput is rendered, it can't be wrapped in a FloatingLabel component as standard. Set the FloatingLabel property to provide one.  */
-export const FloatingLabel: Story = {
+export const FloatingLabel = meta.story({
 
   args: {
     floatingLabel: "Hexadecimal Input"
   }
-}
+});
 
 /** The Min, Max, and Step properties of the standard Form.Control component also work with the HexInput */
-export const MinMaxAndStep: Story = {
+export const MinMaxAndStep = meta.story({
 
   args: {
     min: 0,
     max: 2 ** 8,
     step: 8
   }
-}
+});
 
-export const OnChangeHandler: Story = {
+export const OnChangeHandler = meta.story({
   args: {
     onChange: (event) => console.log("STORY CHANGE", event.target.value)
   }
-}
+});

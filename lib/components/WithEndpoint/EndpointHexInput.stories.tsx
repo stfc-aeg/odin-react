@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from "../../../.storybook/preview";
 
 import { EndpointHexInput } from './EndpointHexInput';
 import { transformMockCode, resetMockData, useAdapterEndpoint } from '../AdapterEndpoint/index.mock';
 import { expect, spyOn } from 'storybook/test';
 
-const meta = {
+const meta = preview.meta({
   component: EndpointHexInput,
   args: {
     endpoint: undefined,
@@ -47,13 +47,10 @@ const meta = {
   beforeEach: async () => {
     resetMockData();
   }
-} satisfies Meta<typeof EndpointHexInput>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+/** Default use of the Endpoint Hex Input.*/
+export const Default = meta.story({
   args: {},
   play: async ({ args, canvas, userEvent }) => {
     const put = spyOn(args.endpoint, "put").mockName("endpoint.put");
@@ -81,4 +78,4 @@ export const Default: Story = {
     await expect(put).toHaveBeenCalledWith({ value: parseInt("1A", 16) }, "num_val");
 
   }
-};
+});
