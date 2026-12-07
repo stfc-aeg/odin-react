@@ -103,7 +103,7 @@ const EndpointRangeInput = <PreArgs extends ArgType, PostArgs extends ArgType, T
         const newVal = getValueFromPath<number>(endpoint.data, fullpath);
 
         // check if the component is not currently active
-        if (document.activeElement !== component.current && !editing && typeof newVal !== "undefined") {
+        if (!editing && typeof newVal !== "undefined") {
             changeCompVal(newVal);
         }
 

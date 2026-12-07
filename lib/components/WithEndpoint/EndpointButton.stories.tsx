@@ -71,7 +71,7 @@ export const Default = meta.story({
     const put = spyOn(args.endpoint, "put").mockName("endpoint.put");
     await userEvent.click(canvas.getByRole("button"));
 
-    await expect(put).toHaveBeenCalledWith({ value: true }, "trigger");
+    await expect(put).toHaveBeenCalledWith({ value: args.value }, "trigger");
     await expect(put).toHaveReturnedWith({ value: null });
   }
 });

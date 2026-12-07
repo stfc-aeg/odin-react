@@ -100,6 +100,17 @@ export const PreCapitalise = meta.story({
     pre_method: fn(preCapMethod),
     pre_args: { value: undefined }
   },
+  parameters: {
+    docs: {
+      source: {
+        transform: async (source: string) => {
+          source = source.replace("pre_method={() => {}}", "pre_method={({ value }: { value?: string }) => {return value?.toUpperCase()}}");
+          source = await transformMockCode(source, undefined);
+          return source;
+        }
+      }
+    }
+  },
   play: async ({ args, canvas, userEvent }) => {
     const put = spyOn(args.endpoint, "put").mockName("endpoint.put");
     const input = canvas.getByRole("textbox");
