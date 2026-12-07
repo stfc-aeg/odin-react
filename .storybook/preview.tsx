@@ -72,29 +72,28 @@ export default definePreview({
       theme: themes.dark,
       codePanel: true,
       source: {
-        excludeDecorators: false
+        excludeDecorators: false,
+        language: "tsx",
+        transform: async (source: string) => {
+
+          if (source.includes("args: {")) {
+            return "INVALID";
+          }
+
+          const prettier = await import('prettier/standalone');
+          const prettierPluginBabel = await import('prettier/plugins/babel');
+          const prettierPluginEstree = await import('prettier/plugins/estree');
+
+          return prettier.format(source,
+            {
+              parser: 'babel-ts',
+              plugins: [prettierPluginBabel, prettierPluginEstree],
+              printWidth: 100,
+              objectWrap: "collapse"
+            }
+          )
+        }
       }
-      //   language: "tsx",
-      //   transform: async (source: string) => {
-
-      //     if (source.includes("args: {")) {
-      //       return "INVALID";
-      //     }
-
-      //     const prettier = await import('prettier/standalone');
-      //     const prettierPluginBabel = await import('prettier/plugins/babel');
-      //     const prettierPluginEstree = await import('prettier/plugins/estree');
-
-      //     return prettier.format(source,
-      //       {
-      //         parser: 'babel-ts',
-      //         plugins: [prettierPluginBabel, prettierPluginEstree],
-      //         printWidth: 100,
-      //         objectWrap: "collapse"
-      //       }
-      //     )
-      //   }
-      // }
     },
   },
   decorators: [

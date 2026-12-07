@@ -27,5 +27,8 @@ export default defineMain({
   docs: {
     docsMode: true,
   },
+  features: {
+    docgenServer: false
+  },
   storySorts: [{ order: ["Welcome to Odin React", "Getting Started", "Using Adapter Endpoints", "Layout and Styling", "*", "Frequently Asked Questions"] }]
 });

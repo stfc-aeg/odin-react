@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from "../../../.storybook/preview";
 
 import { EndpointButton } from './EndpointButton';
 import type { ArgType } from './utils.types';
@@ -17,7 +17,7 @@ const testPreMethod = ({ value }: testMethodProps) => {
   return (value ?? 0) * 2;
 }
 
-const meta = {
+const meta = preview.meta({
   component: EndpointButton,
   args: {
     endpoint: undefined,
@@ -59,16 +59,12 @@ const meta = {
     args.endpoint = useAdapterEndpoint("test", "http://localhost:1338");
     return <EndpointButton {...args}>Test Button: {args.fullpath}</EndpointButton>
   }
-} satisfies Meta<typeof EndpointButton>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /** Standard use of the EndpointButton. */
-export const Default: Story = {
+export const Default = meta.story({
   args: {
-    value: true
+    value: "test"
   },
   play: async ({ canvas, args, userEvent }) => {
 
@@ -78,10 +74,10 @@ export const Default: Story = {
     await expect(put).toHaveBeenCalledWith({ value: true }, "trigger");
     await expect(put).toHaveReturnedWith({ value: null });
   }
-};
+});
 
 /** The Button can be disabled by a Prop.*/
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
     disabled: true
   },
@@ -89,24 +85,24 @@ export const Disabled: Story = {
 
     await expect(canvas.getByRole("button")).toBeDisabled();
   }
-}
+})
 
 /** The Button is automatically disabled if pointed at a read-only Parameter */
-export const DisabledBecauseParam: Story = {
+export const DisabledBecauseParam = meta.story({
   args: {
     fullpath: "rand_num"
   },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("button")).toBeDisabled();
   }
-}
+})
 
 /** 
  * The Button can be provided a function (and optional args). This function
  * can receive the Param value; and if its the pre_method, can return a value
  * to send via the PUT request instead of the original value (so it may modify
  * the value before sending) */
-export const PreTrigger: Story = {
+export const PreTrigger = meta.story({
   args: {
     value: 12,
     pre_method: fn(testPreMethod),
@@ -128,4 +124,4 @@ export const PreTrigger: Story = {
     await expect(pre_order).toBeLessThan(put_order);
     await expect(put_order).toBeLessThan(post_order);
   }
-}
+})

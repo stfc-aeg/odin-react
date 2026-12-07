@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from "../../../.storybook/preview";
 
 import { EndpointInput } from './EndpointInput';
 import { useAdapterEndpoint, resetMockData, transformMockCode } from '../AdapterEndpoint/index.mock';
 import { expect, spyOn, fn } from 'storybook/test';
 
-const meta = {
+const meta = preview.meta({
   component: EndpointInput,
   args: {
     endpoint: undefined,
@@ -46,13 +46,9 @@ const meta = {
   beforeEach: async () => {
     resetMockData();
   }
-} satisfies Meta<typeof EndpointInput>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {},
   play: async ({ args, canvas, userEvent }) => {
     const put = spyOn(args.endpoint, "put").mockName("endpoint.put");
@@ -72,9 +68,9 @@ export const Default: Story = {
     await userEvent.keyboard("[Enter]");
     await expect(put).toHaveBeenCalledWith({ value: "52" }, "string_val");
   }
-};
+});
 
-export const Number: Story = {
+export const Number = meta.story({
   args: {
     fullpath: "num_val"
   },
@@ -91,7 +87,7 @@ export const Number: Story = {
 
     await expect(put).toHaveBeenCalledWith({ value: 52 }, "num_val");
   }
-}
+})
 
 const preCapMethod = ({ value }: { value?: string }) => {
   console.log(`Pre Func called with ${value}`);
@@ -99,7 +95,7 @@ const preCapMethod = ({ value }: { value?: string }) => {
 }
 
 /** We can manipulate the sent string/number value with the pre_method */
-export const PreCapitalise: Story = {
+export const PreCapitalise = meta.story({
   args: {
     pre_method: fn(preCapMethod),
     pre_args: { value: undefined }
@@ -123,10 +119,10 @@ export const PreCapitalise: Story = {
 
 
   }
-}
+})
 
 /** Input will be readonly if the parameter is not writeable */
-export const ReadOnly: Story = {
+export const ReadOnly = meta.story({
   args: {
     fullpath: "rand_num"
   },
@@ -134,4 +130,4 @@ export const ReadOnly: Story = {
     //spinbutton cause number input
     await expect(canvas.getByRole("spinbutton")).toBeDisabled();
   }
-}
+})
