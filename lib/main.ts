@@ -8,8 +8,9 @@ export { OdinLiveView, ZoomableImage } from './components/OdinLiveView';
 export { OdinTable, OdinTableRow } from './components/OdinTable';
 export { ParamController } from './components/ParamController';
 export { TitleCard } from './components/TitleCard';
+export { HexInput } from "./components/HexInput";
 export { EndpointButton, EndpointCheckbox, EndpointDropdown, EndpointInput, EndpointSelect } from './components/WithEndpoint';
-export { EndpointRangeInput, EndpointSlider, EndpointDoubleSlider } from './components/WithEndpoint';
+export { EndpointRangeInput, EndpointSlider, EndpointDoubleSlider, EndpointHexInput } from './components/WithEndpoint';
 export { FileUpload } from "./components/FileUpload";
 export { WithEndpoint } from './components/WithEndpoint';
 

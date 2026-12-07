@@ -10,6 +10,7 @@ import { EndpointSelect } from "./EndpointSelect";
 import { EndpointInput } from "./EndpointInput";
 import { EndpointSlider } from "./EndpointSlider";
 import { EndpointRangeInput } from "./EndpointRangeInput";
+import { EndpointHexInput } from "./EndpointHexInput";
 import type { ArgType, EndpointProps } from "./util";
 import { useRequestHandler } from "./util";
 
@@ -254,7 +255,8 @@ export {
     EndpointInput,
     EndpointSlider,
     EndpointRangeInput,
-    EndpointSelect
+    EndpointSelect,
+    EndpointHexInput,
 };
 
 export { WithEndpoint };
