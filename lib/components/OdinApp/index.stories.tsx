@@ -1,11 +1,11 @@
 import preview from "../../../.storybook/preview";
 
 import { OdinApp } from './index';
-import { Container } from 'react-bootstrap';
+import { Button, ButtonGroup, Container } from 'react-bootstrap';
 
 import TestImg from '../../assets/testImage.png';
 
-const AppPage = ({title="Test Page"}) => {
+const AppPage = ({ title = "Test Page" }) => {
   return (
     <Container>
       <h1>{title}</h1>
@@ -19,10 +19,9 @@ const meta = preview.meta({
   component: OdinApp,
   args: {
     title: "Odin Storybook",
-    navLinks: ["Home"]
   },
   argTypes: {
-    navLinks : {
+    navLinks: {
       table: {
         type: {
           detail: "List of strings and/or objects of {title, [links]} for dropdowns."
@@ -37,6 +36,13 @@ const meta = preview.meta({
     icon_marginRight: {
       control: {
         type: "text"
+      }
+    },
+    additional: {
+      table: {
+        type: {
+          summary: "ReactNode"
+      }
       }
     }
   },
@@ -105,5 +111,22 @@ export const MultiplePages = meta.story({
         <AppPage title='Page Four B' />
       </OdinApp>
     )
+  }
+})
+
+/**
+ * Additional components can be added to the Nav Bar, to provide controls or information that should be visible on every page
+ * 
+ * Care should be taken to ensure this doesn't take up so much space that the Page Navigation becomes unusable.
+ * Limit what's added to the Nav Bar to small, important things, such as single buttons or informational labels.
+ */
+export const AddedComponent = meta.story({
+  args: {
+    additional: (
+      <ButtonGroup>
+        <Button>Additional Button</Button>
+        <Button variant='danger'>Second Button</Button>
+        <Button>Additional Button</Button>
+      </ButtonGroup>)
   }
 })
