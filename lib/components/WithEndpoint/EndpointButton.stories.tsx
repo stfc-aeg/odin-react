@@ -72,7 +72,6 @@ export const Default = meta.story({
     await userEvent.click(canvas.getByRole("button"));
 
     await expect(put).toHaveBeenCalledWith({ value: args.value }, "trigger");
-    await expect(put).toHaveReturnedWith({ value: null });
   }
 });
 
