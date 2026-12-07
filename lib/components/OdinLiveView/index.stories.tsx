@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from "../../../.storybook/preview";
 
 import { OdinLiveView, ZoomableImage } from './index';
 import { transformMockCode } from '../AdapterEndpoint/index.mock';
 import { useAdapterEndpoint_LiveView, userAdapterEndpoint_LiveView_noControls } from '../AdapterEndpoint/index.mock';
 
-const meta = {
+const meta = preview.meta({
   component: OdinLiveView,
   subcomponents: { ZoomableImage },
   args: {
@@ -33,33 +33,29 @@ const meta = {
     args.endpoint = endpoint;
     return <OdinLiveView {...args} />
   }
-} satisfies Meta<typeof OdinLiveView>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**Standard rendering of the Live View.
  * Shows controls in a popover menu within the header
  * and zoom buttons in a hover overlay*/
-export const Default: Story = {
+export const Default = meta.story({
   args: {}
-};
+});
 
 /**Standalone image version of the Live View. Note that in this mode, the Title is not rendered,
  * and any Live View controls are part of the Hover Overlay, alongside the zoom controls
  */
-export const JustImage: Story = {
+export const JustImage = meta.story({
   args: {
     justImage: true
   }
-}
+})
 
 /**
  * The Component will not display the controls dropdown button if the adapter does
  * not provide them as parameters
  */
-export const NoControls: Story = {
+export const NoControls = meta.story({
   args: {
     title: "No Controls"
   },
@@ -68,4 +64,4 @@ export const NoControls: Story = {
     args.endpoint = endpoint as typeof args.endpoint;
     return <OdinLiveView {...args} />
   }
-}
+})

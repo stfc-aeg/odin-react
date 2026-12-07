@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from "../../../.storybook/preview";
 
 import { OdinApp } from './index';
 import { Button, ButtonGroup, Container } from 'react-bootstrap';
@@ -15,7 +15,7 @@ const AppPage = ({ title = "Test Page" }) => {
   )
 }
 
-const meta = {
+const meta = preview.meta({
   component: OdinApp,
   args: {
     title: "Odin Storybook",
@@ -68,31 +68,27 @@ const meta = {
   parameters: {
     layout: "fullscreen"
   }
-} satisfies Meta<typeof OdinApp>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /** Default use of the OdinApp */
-export const Default: Story = {
+export const Default = meta.story({
   args: {},
-};
+});
 
 /** Using a custom Icon with custom padding */
-export const CustomIcon: Story = {
+export const CustomIcon = meta.story({
   args: {
     custom_icon: TestImg,
     icon_marginLeft: "10px",
     icon_marginRight: "3rem"
   }
-}
+})
 
 /** 
  * An App can have multiple Pages. The order of pages given as children
  * should match with the order of the links provided by the navLinks prop
  */
-export const MultiplePages: meta.story({
+export const MultiplePages = meta.story({
   args: {
     navLinks: [
       "Page One",
@@ -124,7 +120,7 @@ export const MultiplePages: meta.story({
  * Care should be taken to ensure this doesn't take up so much space that the Page Navigation becomes unusable.
  * Limit what's added to the Nav Bar to small, important things, such as single buttons or informational labels.
  */
-export const AddedComponent: Meta.story({
+export const AddedComponent = meta.story({
   args: {
     additional: (
       <ButtonGroup>

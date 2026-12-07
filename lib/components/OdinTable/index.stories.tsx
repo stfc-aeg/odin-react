@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from "../../../.storybook/preview";
 import type { ComponentProps } from 'react';
 
 import { OdinTable } from './index';
@@ -12,7 +12,7 @@ const RowDefs: { [key: string]: ComponentProps<typeof OdinTableRow>["row"] } = {
 }
 
 
-const meta = {
+const meta = preview.meta({
   component: OdinTable,
   subcomponents: { OdinTableRow },
   args: {
@@ -35,38 +35,33 @@ const meta = {
       }
     }
   }
-} satisfies Meta<typeof OdinTable>;
-
-export default meta;
-
-
-type Story = StoryObj<typeof meta>;
+});
 
 /** Default use of the Table */
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     children: ["Normal", "Extra Value", "Missing Matching"]
   }
-};
+});
 
 /** Tables can be displayed without the Head Row, if required*/
-export const NoHeader: Story = {
+export const NoHeader = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     header: false
   }
-}
+})
 
 /**
  * OdinTable uses the Bootstrap Table, and so can be styled using the
  * same props. see [The Bootstrap Docs](https://react-bootstrap.netlify.app/docs/components/table)
  * for more information
 */
-export const Styled: Story = {
+export const Styled = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     bordered: true,
     hover: true,
     striped: "columns"
   }
-}
+})

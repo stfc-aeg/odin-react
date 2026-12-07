@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from "../../../.storybook/preview";
 
 import { EndpointRangeInput } from './EndpointRangeInput';
 import { useAdapterEndpoint, resetMockData, transformMockCode } from '../AdapterEndpoint/index.mock';
 import { expect, spyOn } from 'storybook/test';
 
-const meta = {
+const meta = preview.meta({
   component: EndpointRangeInput,
   args: {
     endpoint: undefined,
@@ -49,14 +49,10 @@ const meta = {
     resetMockData();
   },
 
-} satisfies Meta<typeof EndpointRangeInput>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /** Standard use, with Voltage options as a demonstration */
-export const Default: Story = {
+export const Default = meta.story({
   args: {},
   play: async ({ args, canvas, userEvent }) => {
     const put = spyOn(args.endpoint, "put").mockName("endpoint.put");
@@ -82,15 +78,15 @@ export const Default: Story = {
 
     await expect(put).toHaveBeenCalledWith({ value: 2000 }, args.fullpath);
   }
-};
+});
 
 
 /** Can also be used with non-decimal ranges, such as seconds/minutes */
-export const Time: Story = {
+export const Time = meta.story({
   args: {
     ranges: { "Minutes": 60, "s": 1, "ms": 1e-3 },
     defaultRange: "ms",
     fullpath: "data/set_data",
     title: "Time"
   }
-}
+})

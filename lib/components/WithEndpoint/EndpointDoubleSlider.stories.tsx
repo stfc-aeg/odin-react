@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from "../../../.storybook/preview";
 import { expect, spyOn, waitFor } from 'storybook/test';
 import { resetMockData, useAdapterEndpoint, transformMockCode } from '../AdapterEndpoint/index.mock';
 
 import { EndpointDoubleSlider } from './EndpointDoubleSlider';
 
-const meta = {
+const meta = preview.meta({
   component: EndpointDoubleSlider,
   args: {
     endpoint: undefined,
@@ -52,25 +52,21 @@ const meta = {
   beforeEach: async () => {
     resetMockData();
   }
-} satisfies Meta<typeof EndpointDoubleSlider>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /** Standard Double Slider. Connects to single Parameter, which should be an array of 2 values */
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     title: "Default",
     min: -25,
     max: 25
   }
-};
+});
 
 /** Slider with two separate paths to Parameters. It is assumed the first path shows the smaller of two values */
-export const TwoPaths: Story = {
+export const TwoPaths = meta.story({
   args: {
     title: "Separate Parameters",
     fullpath: ["double/min", "double/max"]
   }
-}
+})

@@ -41,7 +41,7 @@ const DemoPage = (
                                 <InputGroup.Text>Trigger</InputGroup.Text>
                                 <EndpointButton endpoint={endpoint} fullpath='trigger' value={42}
                                     pre_method={PreMethod} post_method={PostMethod}
-                                    post_args={{num: endpoint.data.rand_num}}>
+                                    post_args={{num: endpoint.data?.rand_num ?? 0}}>
                                     Click me!
                                 </EndpointButton>
                                 <Form.Control as="textarea" readOnly value={triggeredStateMessage} />
@@ -77,7 +77,7 @@ const DemoPage = (
                     <Stack>
                         <TitleCard>
                             <Stack>
-                                <OdinGraph data={endpoint.data.graph_data ?? [0]} title="Demo Graph" />
+                                <OdinGraph data={endpoint.data?.graph_data ?? [0]} title="Demo Graph" />
                             </Stack>
                         </TitleCard>
                         <TitleCard title="Dropdown">

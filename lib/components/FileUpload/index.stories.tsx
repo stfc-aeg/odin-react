@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from "../../../.storybook/preview";
 import { useAdapterEndpoint, transformMockCode } from '../AdapterEndpoint/index.mock';
 import { FileUpload } from './index';
 import { expect, spyOn, fn } from 'storybook/test';
 
-const meta = {
+const meta = preview.meta({
   component: FileUpload,
   args: {
     endpoint: undefined,
@@ -46,16 +46,12 @@ const meta = {
     args.endpoint = useAdapterEndpoint("test", "http://localhost:1338");
     return <FileUpload {...args} />
   }
-} satisfies Meta<typeof FileUpload>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * Default use of the Component.
  */
-export const Default: Story = {
+export const Default = meta.story({
   args: {},
   play: async ({ args, canvas, userEvent }) => {
     const post = spyOn(args.endpoint, "post").mockName("endpoint.post");
@@ -74,12 +70,12 @@ export const Default: Story = {
     await expect(post).toHaveBeenCalledWith(formData, args.fullpath, "multipart/form-data");
 
   }
-};
+});
 
 /**
  * Setup the Component to upload multiple files at once.
  */
-export const MultipleFile: Story = {
+export const MultipleFile = meta.story({
   args: {
     multiple: true
   },
@@ -106,13 +102,13 @@ export const MultipleFile: Story = {
     await expect(input.files?.length).toBe(files.length);
     await expect(post).toHaveBeenCalledWith(formData, args.fullpath, "multipart/form-data");
   }
-}
+})
 
 /**
  * Use the standard HTML File Input property to filter allowed file types.
  * When clicking, only the specified filetypes will be visible in the "Open File" popup.
  */
-export const FilteredTypes: Story = {
+export const FilteredTypes = meta.story({
   args: {
     accept: ".txt,.json"
   },
@@ -147,4 +143,4 @@ export const FilteredTypes: Story = {
     await expect(post).toHaveBeenCalledWith(other_formData, args.fullpath, "multipart/form-data");
 
   }
-}
+})

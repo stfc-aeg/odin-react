@@ -68,9 +68,8 @@ const EndpointInput = <PreArgs extends ArgType, PostArgs extends ArgType, Tree e
     useEffect(() => {
         //Endpoint Value changed, update component value if need be.
         const newVal = getValueFromPath<FormControlProps["value"]>(endpoint.data, fullpath);
-
         // check if the component is not currently active
-        if (document.activeElement !== component.current && !editing && typeof newVal !== "undefined") {
+        if (!editing && typeof newVal !== "undefined") {
             if(component.current) {
                 component.current.value = newVal.toString();
             }

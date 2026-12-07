@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from "../../../.storybook/preview";
 import type { ComponentProps } from 'react';
 import { OdinDoubleSlider } from './index';
 
@@ -20,39 +20,35 @@ const PlacementOptionsList: ComponentProps<typeof OdinDoubleSlider>["tooltipPosi
   "top-start"
 ]
 
-const meta = {
+const meta = preview.meta({
   component: OdinDoubleSlider,
   argTypes : {
     tooltipPosition: {
       options: PlacementOptionsList
     }
   }
-} satisfies Meta<typeof OdinDoubleSlider>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /** Default appearance of the Double Slider */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** Double Slider with Title */
-export const WithTitle: Story = {
+export const WithTitle = meta.story({
   args: {
     title: "Demo Double Sliders"
   }
-};
+});
 
 /** Double slider without the Min and Max Labels */
-export const WithoutLabels: Story = {
+export const WithoutLabels = meta.story({
   args: {
     showMinMaxValues: false
   }
-}
+})
 
 /** Disabled Double slider */
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
     disabled: true
   }
-};
+});

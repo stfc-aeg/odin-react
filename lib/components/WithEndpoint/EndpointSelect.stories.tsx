@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from "../../../.storybook/preview";
 
 import { EndpointSelect } from './EndpointSelect';
 import { useAdapterEndpoint, resetMockData, transformMockCode } from '../AdapterEndpoint/index.mock';
 import { expect, spyOn } from 'storybook/test';
 import { MetadataValue } from '../AdapterEndpoint/AdapterEndpoint.types';
 
-const meta = {
+const meta = preview.meta({
   component: EndpointSelect,
   args: {
     endpoint: undefined,
@@ -51,18 +51,14 @@ const meta = {
   beforeEach: async () => {
     resetMockData();
   }
-} satisfies Meta<typeof EndpointSelect>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 
 /**
  * Default appearance and use of the EndpointSelect. Automatically gets the options if the 
  * Parameter linked to has an "allowed_values" property in it's metadata
  */
-export const Default: Story = {
+export const Default = meta.story({
   args: { },
   play: async ({args, canvas, userEvent}) => {
     const put = spyOn(args.endpoint, "put").mockName("endpoint.put");
@@ -77,13 +73,13 @@ export const Default: Story = {
     await userEvent.selectOptions(input, options[1]);
     await expect(put).toHaveBeenCalledWith({value: options[1].value}, args.fullpath);
   }
-};
+});
 
 /**
  * Options can be manually applied for better control over labels,
  * or if the Parameter used does not have the "allowed_values" metadata property
  */
-export const ManualList: Story = {
+export const ManualList = meta.story({
   args: {
     fullpath: "float_val",
     children: [
@@ -92,4 +88,4 @@ export const ManualList: Story = {
       <option value={-42}>Negative 42</option>
     ]
   }
-}
+})
