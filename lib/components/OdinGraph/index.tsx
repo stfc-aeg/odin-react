@@ -1,6 +1,6 @@
 import { CSSProperties, useEffect, useState } from 'react';
 
-import type { ColorScale, Layout, PlotData, PlotType } from 'plotly.js';
+import type { ColorScale, Layout, LayoutAxis, Data } from 'plotly.js';
 import { Alert, Placeholder, Spinner } from 'react-bootstrap';
 import { ExclamationTriangle } from 'react-bootstrap-icons';
 import type { PlotParams } from 'react-plotly.js';
@@ -13,10 +13,10 @@ interface GraphData {
 }
 
 interface Axis {
-    side?: Layout["yaxis"]["side"];
+    side?: LayoutAxis["side"];
     range?: [number, number];
     invert?: boolean;
-    title?: Layout["yaxis"]["title"];
+    title?: LayoutAxis["title"];
     visible?: boolean;
 }
 
@@ -28,7 +28,7 @@ const isGraphData = (x: Object[]): x is GraphData[] => {
     return x[0] != undefined && "data" in x[0] && Array.isArray(x[0].data) && typeof x[0].data[0] === "number"
 }
 
-interface OdinGraphProps extends Partial<Omit<PlotParams, "data">> {
+interface OdinGraphProps extends Partial<Omit<PlotParams, "data" | "layout">> {
     /** Title for the Graph */
     title?: string;
     /**
@@ -37,7 +37,12 @@ interface OdinGraphProps extends Partial<Omit<PlotParams, "data">> {
      * to map to multiple Y Axis, or the Plotly Data type for more complex
      * graphing options.
      */
-    data: PlotParams["data"] | Array<number> | Array<Array<number>> | GraphData[];
+    data: Data[] | Array<number> | Array<Array<number>> | GraphData[];
+    /**
+     * Layout object to define custom graph layout.
+     * See [Plotly Docs](https://plotly.com/javascript/reference/#layout) for details.
+     */
+    layout?: Partial<Layout>;
     /** Type of graph. Heatmap or Contour only work with 2D data*/
     type?: "scatter" | "line" | "heatmap" | "contour";
     /** Array of names for each series on a line graph*/
@@ -54,7 +59,7 @@ interface OdinGraphProps extends Partial<Omit<PlotParams, "data">> {
 
 }
 
-const FallbackPlotComponent = (props: OdinGraphProps) => {
+const FallbackPlotComponent = (props: PlotParams) => {
 
     const style = Object.assign({ height: "450px", textAlign: "center" }, props.style);
     const [timeoutMessage, setMessage] = useState<React.ReactNode>('');
@@ -90,13 +95,7 @@ const FallbackPlotComponent = (props: OdinGraphProps) => {
 const getPlot = async () => {
     try {
         const factory = await import('react-plotly.js');
-        if (typeof factory.default === "object") {
-            // for some reason, if plotly itself is not used by a project,
-            // the import returns an object of {default: {default: Plot}}
-            return () => ((factory.default as unknown as { default: unknown }).default)
-        } else {
-            return () => (factory.default);
-        }
+        return () => (factory.default);
     }
     catch (error) {
 
@@ -152,9 +151,9 @@ const OdinGraph = (
         colorscale = "Portland", axis = [], ...leftoverProps }: OdinGraphProps
 ) => {
 
-    const [_Plot, setPlot] = useState<React.ComponentType<PlotParams>>(() => (FallbackPlotComponent));
+    const [_Plot, setPlot] = useState<React.FC<PlotParams>>(() => (FallbackPlotComponent));
 
-    const [stateData, changeData] = useState<PlotParams["data"]>([]);
+    const [stateData, changeData] = useState<Data[]>([]);
     const [stateLayout, changeLayout] = useState<Exclude<OdinGraphProps['layout'], undefined>>(layout || {});
     const [stateStyle, changeStyle] = useState<React.CSSProperties>(style);
     const [fontColor, changeFontColor] = useState<React.CSSProperties["color"]>(
@@ -217,7 +216,7 @@ const OdinGraph = (
             data_array = data as number[][];
             if (type == "scatter" || type == "line") {
                 // each array within data is a separate dataset
-                tmp_data = data_array.map<Partial<PlotData>>((value, index) =>
+                tmp_data = data_array.map<Partial<Data>>((value, index) =>
                 ({
                     x: Array.from(value, (_, k) => k),
                     y: value,
@@ -278,7 +277,7 @@ const OdinGraph = (
                 }
             }
             changeLayout(tmp_layout);
-            tmp_data = data.map<Partial<PlotData>>((data, index) => (
+            tmp_data = data.map<Partial<Data>>((data, index) => (
                 {
                     x: Array.from(data.data, (_, k) => k),
                     y: data.data,

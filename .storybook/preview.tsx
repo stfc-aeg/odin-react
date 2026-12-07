@@ -1,4 +1,4 @@
-import { definePreview } from "@storybook/react-vite";
+import { definePreview, ReactRenderer } from "@storybook/react-vite";
 import { themes } from 'storybook/theming';
 import { DocsContainer } from '@storybook/addon-docs/blocks';
 import { http, HttpResponse, passthrough } from 'msw';
@@ -8,11 +8,9 @@ import { apiVersionHandler, getHandler, getHandlerUpdate, putHandler, putHandler
 
 import 'bootstrap/dist/css/bootstrap.min.css';
 import type { ParamNode } from '../lib/components/AdapterEndpoint';
-import { useEffect } from 'react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import addonA11y from "@storybook/addon-a11y";
 import addonDocs from "@storybook/addon-docs";
-import addonThemes from "@storybook/addon-themes";
+import addonThemes, { withThemeByDataAttribute } from "@storybook/addon-themes";
 
 
 /*
@@ -95,6 +93,17 @@ export default definePreview({
         }
       }
     },
+    backgrounds: {
+      options: {
+        "auto": {
+          name: "Auto",
+          value: "var(--bs-body-bg)"
+        }
+      }
+    }
+  },
+  initialGlobals: {
+    backgrounds: {value : "auto"}
   },
   decorators: [
     (Story) => {
@@ -103,7 +112,15 @@ export default definePreview({
             <Story />
           </OdinErrorContext>
       )
-    }
+    },
+    withThemeByDataAttribute<ReactRenderer>({
+      themes: {
+        light: 'light',
+        dark: 'dark',
+      },
+      defaultTheme: "dark",
+      attributeName: "data-bs-theme"
+    })
   ],
   tags: ['autodocs'],
   loaders: [mswLoader],

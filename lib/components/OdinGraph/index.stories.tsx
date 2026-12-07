@@ -1,7 +1,7 @@
 import preview from "../../../.storybook/preview";
 
 import { Axis, FallbackPlotComponent, OdinGraph, type GraphData } from './index';
-import { Layout, PlotData } from 'plotly.js';
+import { Layout, Data } from 'plotly.js';
 
 
 const heatmapData = [
@@ -26,14 +26,14 @@ const mid_axis: Axis[] = [
 
 const date_array = Array.from(Array(200), (_, x) => new Date(new Date(1992, 0, 1, 17, 0).getTime() + (x * 60000)));
 
-const sine_dataset: Partial<PlotData> = {
+const sine_dataset: Partial<Data> = {
   // Date start at 17:00, Jan 1st 1992, increase by 1 minute each step
   x: Array.from(date_array, (x) => x.toISOString()),
   y: Array.from(date_array, (x) => Math.sin((x.getMinutes() * 6) * (Math.PI / 180))),
   name: "Sine",
   line: { color: 'rgb(91, 206, 250)' }
 }
-const cosine_dataset: Partial<PlotData> = {
+const cosine_dataset: Partial<Data> = {
   x: Array.from(date_array, (x) => x.toISOString()),
   y: Array.from(date_array, (x) => Math.cos((x.getMinutes() * 12) * (Math.PI / 180))),
   name: "Cosine",
@@ -85,6 +85,7 @@ const meta = preview.meta({
   }
 });
 
+/** The most basic use is to display a single 1d array of data */
 export const Default = meta.story({
   args: {
     data: [0, 1, 2, 4],

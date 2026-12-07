@@ -148,7 +148,6 @@ function useAdapterEndpoint<
 
     const mutateFunc = async ({ path = "", data, method = "PUT", ContentType }: MutateProps) => {
         const request_path = smartPathJoin([adapter, path]);
-        console.log(ContentType);
         let response: AxiosResponse<ParamNode>;
         const config: AxiosRequestConfig = {
             url: request_path,
