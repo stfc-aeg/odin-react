@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from "../../../.storybook/preview";
 
 import { EndpointDropdown } from './EndpointDropdown';
 import { Dropdown } from 'react-bootstrap';
 import { useAdapterEndpoint, resetMockData, transformMockCode } from '../AdapterEndpoint/index.mock';
 
 
-const meta = {
+const meta = preview.meta({
   component: EndpointDropdown,
   args: {
     endpoint: undefined,
@@ -51,27 +51,23 @@ const meta = {
   beforeEach: async () => {
     resetMockData();
   }
-} satisfies Meta<typeof EndpointDropdown>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * Default appearance and use of the EndpointDropdown. Automatically
  * gets the dropdown options if the Parameter linked to has an "allowed_values"
  * property in its metadata.
  */
-export const Default: Story = {
+export const Default = meta.story({
   args: {},
-};
+});
 
 /**
  * Custom Dropdown Items can be used for more control over the appearance,
  * or if the Parameter does not have the "allowed_values" metadata in its
  * properties.
  */
-export const ManualList: Story = {
+export const ManualList = meta.story({
   args: {
     title: "Select Item",
     fullpath: "float_val",
@@ -88,4 +84,4 @@ export const ManualList: Story = {
       </Dropdown.Item>
     ]
   }
-}
+})

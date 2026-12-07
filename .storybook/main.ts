@@ -1,6 +1,5 @@
-import type { StorybookConfig } from '@storybook/react-vite';
-
-const config: StorybookConfig = {
+import { defineMain } from "@storybook/react-vite/node";
+export default defineMain({
   stories: [
     "../docs/Introduction.mdx", // default page
     "../docs/*.mdx",
@@ -13,7 +12,7 @@ const config: StorybookConfig = {
     "@storybook/addon-a11y",
     "@storybook/addon-docs",
     "@storybook/addon-themes",
-    "storybook-dark-mode"
+    // "storybook-dark-mode"
   ],
   framework: {
     name: "@storybook/react-vite",
@@ -24,6 +23,12 @@ const config: StorybookConfig = {
   staticDirs: ["../public"],
   core: {
     disableTelemetry: true
-  }
-};
-export default config;
+  },
+  docs: {
+    docsMode: true,
+  },
+  features: {
+    docgenServer: false
+  },
+  storySorts: [{ order: ["Welcome to Odin React", "Getting Started", "Using Adapter Endpoints", "Layout and Styling", "*", "Frequently Asked Questions"] }]
+});

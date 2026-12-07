@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../.storybook/preview';
 import type { ButtonProps } from "react-bootstrap";
 
 import { OdinErrorContext, OdinErrorOutlet, SingleErrorOutlet, useError } from './index';
@@ -98,7 +98,7 @@ const ErrorContextDisplay = ({ }) => {
  * `SingleErrorOutlet` is a floating alert that temporarily appears to display
  * a new error.
  */
-const meta = {
+const meta = preview.meta({
   title: "components/useError",
   component: ErrorContextDisplay,
   subcomponents: {OdinErrorOutlet, SingleErrorOutlet, OdinErrorContext},
@@ -109,10 +109,6 @@ const meta = {
       }
     }
   }
-} satisfies Meta<typeof ErrorContextDisplay>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = meta.story();

@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from "../../../.storybook/preview";
+import type { StoryObj } from '@storybook/react-vite';
 
 import { useAdapterEndpoint } from './index';
 
@@ -75,7 +76,7 @@ const EndpointDisplay = ({ endpoint }: Endpoint) => {
           </FloatingLabel>
           <FloatingLabel label="PUT data" controlId='putData'>
             <Form.Control onBlur={(event) => setPutData(JSON.parse(event.target.value))}
-              placeholder=''/>
+              placeholder='' />
           </FloatingLabel>
         </InputGroup>
         <ButtonGroup>
@@ -130,7 +131,7 @@ const EndpointDisplay = ({ endpoint }: Endpoint) => {
  * 
  * Can be set to periodically refresh the local copy with a polling loop.
  */
-const meta = {
+const meta = preview.meta({
   component: EndpointDisplay,
   args: {
     adapter: "test",
@@ -142,7 +143,7 @@ const meta = {
     endpoint: {
       table: {
         disable: true,
-        
+
       },
     },
     adapter: {
@@ -193,13 +194,9 @@ const meta = {
       )
     }
   ]
-} satisfies Meta<typeof EndpointDisplay>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     adapter: "test",
     endpoint_url: "http://localhost:1338"
@@ -298,9 +295,9 @@ export const Default: Story = {
         .rejects.toThrow(`PUT request to addr ${args.adapter} failed with status 400 : Parameter rand_num is read-only`);
     });
   }
-}
+})
 
-export const OlderOdinVersion: Story = {
+export const OlderOdinVersion = meta.story({
   args: {
     adapter: "test",
     endpoint_url: "http://localhost:1337"
@@ -319,7 +316,7 @@ export const OlderOdinVersion: Story = {
       await expect(args.endpoint.data, "Data Init").not.toEqual({});
       await expect(args.endpoint.apiVersion, "Api Version").toEqual("0.1");
     });
-    
+
     await step("Get Requests", async () => {
       let path = "deep/long/nested/path";
       await userEvent.type(pathTextbox, path);
@@ -331,13 +328,13 @@ export const OlderOdinVersion: Story = {
             num_val: 12.5
           }
         });
-      
+
       path = "";
       await userEvent.clear(pathTextbox);
       await userEvent.click(getButton);
       await expect(args.endpoint.get(path), "get: Adapter Root")
         .resolves.toHaveProperty("string_val");
-      
+
       path = "invalid";
       await userEvent.type(pathTextbox, path);
       await userEvent.click(getButton);
@@ -349,18 +346,18 @@ export const OlderOdinVersion: Story = {
       await userEvent.type(pathTextbox, path);
       await userEvent.click(metadataButton);
       await userEvent.click(getButton);
-      await expect(args.endpoint.get(path, {wants_metadata: true}), "Get: Metadata")
+      await expect(args.endpoint.get(path, { wants_metadata: true }), "Get: Metadata")
         .resolves.toHaveProperty("set_data.writeable", true);
 
     });
 
     await step("Put Requests", async () => {
-      
+
       await userEvent.clear(pathTextbox);
       await userEvent.clear(putDataTextBox);
       await userEvent.type(putDataTextBox, "{{\"string_val\": \"Put Test\"}");
       await userEvent.click(putButton);
-      await expect(args.endpoint.put({"string_val": "Put Test"}), "Put: String Val")
+      await expect(args.endpoint.put({ "string_val": "Put Test" }), "Put: String Val")
         .resolves.toHaveProperty("string_val", "Put Test");
 
       let path = "deep/long/nested/path";
@@ -369,7 +366,7 @@ export const OlderOdinVersion: Story = {
       await userEvent.clear(putDataTextBox);
       await userEvent.type(putDataTextBox, "{{\"num_val\": 16.5}");
       await userEvent.click(putButton);
-      await expect(args.endpoint.put({"num_val": 16.5}, path), "Put: Nested Val")
+      await expect(args.endpoint.put({ "num_val": 16.5 }, path), "Put: Nested Val")
         .resolves.toEqual({
           path: {
             val: "Deep Text",
@@ -380,9 +377,9 @@ export const OlderOdinVersion: Story = {
       await userEvent.clear(putDataTextBox);
       await userEvent.type(putDataTextBox, "{{\"rand_num\": 55}");
       await userEvent.click(putButton);
-      await expect(args.endpoint.put({"rand_num": 55}))
+      await expect(args.endpoint.put({ "rand_num": 55 }))
         .rejects.toThrow(`PUT request to addr ${args.adapter} failed with status 400 : Parameter rand_num is read-only`);
     });
   }
-};
+});
 

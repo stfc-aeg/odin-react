@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from "../../../.storybook/preview";
 import type { ComponentProps } from 'react';
 import { expect, spyOn, waitFor } from 'storybook/test';
 import { resetMockData, useAdapterEndpoint, transformMockCode } from '../AdapterEndpoint/index.mock';
@@ -22,7 +22,7 @@ const PlacementOptionsList: ComponentProps<typeof EndpointSlider>["tooltipPlacem
   "top-start"
 ]
 
-const meta = {
+const meta = preview.meta({
   component: EndpointSlider,
   args: {
     endpoint: undefined,
@@ -61,13 +61,9 @@ const meta = {
   beforeEach: async () => {
     resetMockData();
   }
-} satisfies Meta<typeof EndpointSlider>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {},
   play: async ({ args, canvas, userEvent }) => {
     const put = spyOn(args.endpoint, "put").mockName("endpoint.put");
@@ -86,4 +82,4 @@ export const Default: Story = {
     await expect(put).toHaveBeenCalledWith({ value: 90 }, args.fullpath);
 
   }
-};
+});

@@ -1,6 +1,5 @@
-import type { Preview } from '@storybook/react-vite';
+import { definePreview, ReactRenderer } from "@storybook/react-vite";
 import { themes } from 'storybook/theming';
-import { useDarkMode } from 'storybook-dark-mode';
 import { DocsContainer } from '@storybook/addon-docs/blocks';
 import { http, HttpResponse, passthrough } from 'msw';
 import { initialize, mswLoader } from 'msw-storybook-addon';
@@ -9,8 +8,9 @@ import { apiVersionHandler, getHandler, getHandlerUpdate, putHandler, putHandler
 
 import 'bootstrap/dist/css/bootstrap.min.css';
 import type { ParamNode } from '../lib/components/AdapterEndpoint';
-import { useEffect } from 'react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import addonA11y from "@storybook/addon-a11y";
+import addonDocs from "@storybook/addon-docs";
+import addonThemes, { withThemeByDataAttribute } from "@storybook/addon-themes";
 
 
 /*
@@ -31,11 +31,11 @@ initialize({
 const ThemedDocsContainer: typeof DocsContainer = (props) => {
 
   return (
-    <DocsContainer {...props} theme={useDarkMode() ? themes.dark : themes.light} />
+    <DocsContainer {...props} />
   )
 }
 
-const preview: Preview = {
+export default definePreview({
   parameters: {
     controls: {
       matchers: {
@@ -67,9 +67,10 @@ const preview: Preview = {
       ]
     },
     docs: {
-      container: ThemedDocsContainer,
+      theme: themes.dark,
       codePanel: true,
       source: {
+        excludeDecorators: false,
         language: "tsx",
         transform: async (source: string) => {
 
@@ -92,38 +93,36 @@ const preview: Preview = {
         }
       }
     },
-    darkMode: {
-      stylePreview: true,
-      classTarget: "html"
-    },
     backgrounds: {
-      disable: true
-    },
-    options: {
-      storySort: {
-        // define order of the docs in the sidebar
-        order: [
-          "Welcome to Odin React", "Getting Started", "Using Adapter Endpoints",
-          "Layout and Styling", "*", "Frequently Asked Questions"
-        ]
+      options: {
+        "auto": {
+          name: "Auto",
+          value: "var(--bs-body-bg)"
+        }
       }
     }
   },
+  initialGlobals: {
+    backgrounds: {value : "auto"}
+  },
   decorators: [
     (Story) => {
-      const isDarkMode = useDarkMode();
-      useEffect(() => document.documentElement?.setAttribute(
-        "data-bs-theme", isDarkMode ? "dark" : "light"
-      ))
       return (
           <OdinErrorContext>
             <Story />
           </OdinErrorContext>
       )
-    }
+    },
+    withThemeByDataAttribute<ReactRenderer>({
+      themes: {
+        light: 'light',
+        dark: 'dark',
+      },
+      defaultTheme: "dark",
+      attributeName: "data-bs-theme"
+    })
   ],
   tags: ['autodocs'],
-  loaders: [mswLoader]
-};
-
-export default preview;
+  loaders: [mswLoader],
+  addons: [addonA11y(), addonDocs(), addonThemes()]
+});

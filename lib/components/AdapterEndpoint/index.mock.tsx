@@ -140,7 +140,7 @@ async function mockGet<T = ParamNode>(param_path?: string, config?: { wants_meta
     }
 }
 
-function mockPut<T = Parameter>(data: { [key: string]: T }, param_path = '') {
+async function mockPut<T = Parameter>(data: { [key: string]: T }, param_path = '') {
     console.debug("Mock Put Called: ", data, param_path);
     let pointer: ParamNode = testAdapterData;
     const splitPath = param_path.split("/");

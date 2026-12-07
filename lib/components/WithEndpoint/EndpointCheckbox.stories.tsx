@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from "../../../.storybook/preview";
 
 import { EndpointCheckbox } from './EndpointCheckbox';
 import { useAdapterEndpoint, transformMockCode } from '../AdapterEndpoint/index.mock';
 import { Form } from 'react-bootstrap';
 import { spyOn, expect } from 'storybook/test';
 
-const meta = {
+const meta = preview.meta({
   component: EndpointCheckbox,
   args: {
     endpoint: undefined,
@@ -45,13 +45,9 @@ const meta = {
     args.endpoint = useAdapterEndpoint("test", "http://localhost:1338");
     return <EndpointCheckbox {...args} />
   }
-} satisfies Meta<typeof EndpointCheckbox>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvas, args, userEvent }) => {
     const put = spyOn(args.endpoint, "put").mockName("endpoint.put");
     const checkbox = canvas.getByRole("checkbox")
@@ -67,9 +63,9 @@ export const Default: Story = {
 
   }
 
-};
+});
 
-export const RadioSelect: Story = {
+export const RadioSelect = meta.story({
   args: {
     type: "radio",
     fullpath: "selected"
@@ -116,4 +112,4 @@ export const RadioSelect: Story = {
     await expect(checkboxTwo).not.toBeChecked();
     await expect(checkboxThree).not.toBeChecked();
   }
-}
+})

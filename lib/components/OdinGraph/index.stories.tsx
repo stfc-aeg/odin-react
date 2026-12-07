@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from "../../../.storybook/preview";
 
 import { Axis, FallbackPlotComponent, OdinGraph, type GraphData } from './index';
-import { Layout, PlotData } from 'plotly.js';
+import { Layout, Data } from 'plotly.js';
 
 
 const heatmapData = [
@@ -26,14 +26,14 @@ const mid_axis: Axis[] = [
 
 const date_array = Array.from(Array(200), (_, x) => new Date(new Date(1992, 0, 1, 17, 0).getTime() + (x * 60000)));
 
-const sine_dataset: Partial<PlotData> = {
+const sine_dataset: Partial<Data> = {
   // Date start at 17:00, Jan 1st 1992, increase by 1 minute each step
   x: Array.from(date_array, (x) => x.toISOString()),
   y: Array.from(date_array, (x) => Math.sin((x.getMinutes() * 6) * (Math.PI / 180))),
   name: "Sine",
   line: { color: 'rgb(91, 206, 250)' }
 }
-const cosine_dataset: Partial<PlotData> = {
+const cosine_dataset: Partial<Data> = {
   x: Array.from(date_array, (x) => x.toISOString()),
   y: Array.from(date_array, (x) => Math.cos((x.getMinutes() * 12) * (Math.PI / 180))),
   name: "Cosine",
@@ -54,7 +54,7 @@ const custom_layout: Partial<Layout> = {
 }
 
 
-const meta = {
+const meta = preview.meta({
   component: OdinGraph,
   argTypes: {
     layout: {
@@ -83,21 +83,18 @@ const meta = {
       }
     }
   }
-} satisfies Meta<typeof OdinGraph>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+/** The most basic use is to display a single 1d array of data */
+export const Default = meta.story({
   args: {
     data: [0, 1, 2, 4],
     title: "Single Series Plot"
   }
-};
+});
 
 /** Two dimensional data can be multiple single series */
-export const MultipleSeries: Story = {
+export const MultipleSeries = meta.story({
   args: {
     title: "Multiple Series Plot",
     data: [
@@ -106,43 +103,43 @@ export const MultipleSeries: Story = {
     ],
     series_names: ["Alpha", "Beta"]
   }
-}
+})
 
 /** Two Dimensional data can be shown as a heatmap*/
-export const Heatmap: Story = {
+export const Heatmap = meta.story({
   args: {
     title: "Heatmap",
     data: heatmapData,
     type: "heatmap"
   }
-}
+})
 
 /** Two Dimensional data can be shown as a Contour Map*/
-export const Contour: Story = {
+export const Contour = meta.story({
   args: {
     title: "Contour Map",
     data: heatmapData,
     type: "contour",
     colorscale: "blackbody"
   }
-}
+})
 
 /** Data can be defined with Axis, for data that needs to be mapped
  * against separate Y Axis
  */
-export const MultipleAxis: Story = {
+export const MultipleAxis = meta.story({
   args: {
     title: "Multiple Axis",
     data: mid_data,
     axis: mid_axis
   }
-}
+})
 
 /** Data and Layout props can be provided as if the Odin Graph were just
  * a Plotly graph, for full customisation. Options can be seen in the 
  * [Plotly Documentation](https://plotly.com/javascript/react/)
  */
-export const FullyCustom: Story = {
+export const FullyCustom = meta.story({
   args: {
     title: "Fully Custom",
     data: [sine_dataset, cosine_dataset],
@@ -214,17 +211,17 @@ export const FullyCustom: Story = {
       }
     }
   }
-}
+})
 
 /** If Plotly React is not installed, this fallback graph will be displayed.
  * Plotly is an optional install for projects due to its size, and the fact
  * not every Odin React GUI needs its graphing capabilities.
  */
-export const FallbackGraph: Story = {
+export const FallbackGraph = meta.story({
   args: {
     data: [1, 2, 3, 4]
   },
   render: (args) => {
     return <FallbackPlotComponent {...args} />
   }
-}
+})

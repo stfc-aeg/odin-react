@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../.storybook/preview';
 
 import { DemoPage } from './demoPage';
 
@@ -123,7 +123,7 @@ const transformCode = async (source: string) => {
     })
 }
 
-const meta = {
+const meta = preview.meta({
     component: DemoPage,
     title: "Demo Page",
     args: {
@@ -146,11 +146,7 @@ const meta = {
             }
         }
     }
-} satisfies Meta<typeof DemoPage>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * Example Page, showing how you might layout a single page application
@@ -161,6 +157,6 @@ type Story = StoryObj<typeof meta>;
  * The "Show Code" button shows the source of both the DemoPage component,
  * and how you'd include it in the App.tsx component.
 */
-export const Default: Story = {
+export const Default = meta.story({
     args: {},
-};
+});
