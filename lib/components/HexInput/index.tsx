@@ -23,7 +23,7 @@ const HexInput = ({ defaultBase = 10, floatingLabel, value = 0, inline = false, 
 
   const [base, setBase] = useState(defaultBase);
   const [val, setVal] = useState(value ?? 0);
-  const [buttonTitle, setTitle] = useState(defaultBase == 10 ? "Decimal" : defaultBase == 16 ? "Hexidecimal" : "Binary");
+  const [buttonTitle, setTitle] = useState(defaultBase == 10 ? "0d" : defaultBase == 16 ? "0x" : "0b");
 
   const min = rest.min != undefined ? Number(rest.min) : undefined;
   const max = rest.max != undefined ? Number(rest.max) : undefined;
@@ -109,7 +109,7 @@ const HexInput = ({ defaultBase = 10, floatingLabel, value = 0, inline = false, 
   const onSelectHandler: ComponentProps<typeof DropdownButton>["onSelect"] = (eventKey) => {
     const newBase = parseInt(eventKey ?? "10") as BaseOptions;
     setBase(newBase);
-    setTitle(newBase == 10 ? "Decimal" : newBase == 16 ? "Hexadecimal" : "Binary");
+    setTitle(newBase == 10 ? "0d" : newBase == 16 ? "0x" : "0b");
 
   }
 
@@ -209,19 +209,16 @@ const HexInput = ({ defaultBase = 10, floatingLabel, value = 0, inline = false, 
   if (inline) {
     return (
       <>
-        {base != 10 &&
-          <InputGroup.Text>{base == 16 ? "0x" : "0b"}</InputGroup.Text>}
-        {InputBox}
         {BaseSelector}
+        {InputBox}
+
       </>
     )
   } else {
     return (
       <InputGroup size={rest.size}>
-        {base != 10 &&
-          <InputGroup.Text>{base == 16 ? "0x" : "0b"}</InputGroup.Text>}
-        {InputBox}
         {BaseSelector}
+        {InputBox}
       </InputGroup>
     )
   }

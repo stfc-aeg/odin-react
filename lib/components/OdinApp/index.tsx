@@ -285,6 +285,9 @@ const OdinApp = (
   useEffect(() => {
     window.addEventListener("scroll", handleScroll, { passive: true });
 
+    const preferedDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches ? "dark" : "light";
+    document.documentElement.setAttribute(darkModeAttr, preferedDarkMode);
+
     return () => {
       window.removeEventListener("scroll", handleScroll);
     }

@@ -67,7 +67,7 @@ export default definePreview({
       ]
     },
     docs: {
-      theme: themes.dark,
+      theme: themes.normal,
       codePanel: true,
       source: {
         excludeDecorators: false,
@@ -118,7 +118,7 @@ export default definePreview({
         light: 'light',
         dark: 'dark',
       },
-      defaultTheme: "dark",
+      defaultTheme: window.matchMedia('(prefers-color-scheme: dark)').matches ? "dark" : "light",
       attributeName: "data-bs-theme"
     })
   ],
