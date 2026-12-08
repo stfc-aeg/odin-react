@@ -7,6 +7,8 @@ interface HexInputProps extends FormControlProps {
   value?: number;
   /** Starting Base for the input */
   defaultBase?: BaseOptions;
+  /** List of Bases to provide options for. */
+  allowedBases?: BaseOptions[];
   /** Optional floating label text for the input*/
   floatingLabel?: string;
   /**
@@ -19,11 +21,10 @@ interface HexInputProps extends FormControlProps {
 /**
  * Special Input box that can show a numerical value in standard Decimal, Hexadecimal, or Binary, with an integrated dropdown for selection.
  */
-const HexInput = ({ defaultBase = 10, floatingLabel, value = 0, inline = false, onChange, onKeyDown, ref, ...rest }: HexInputProps) => {
+const HexInput = ({ defaultBase = 16, allowedBases = [2, 10, 16], floatingLabel, value = 0, inline = false, onChange, onKeyDown, ref, ...rest }: HexInputProps) => {
 
-  const [base, setBase] = useState(defaultBase);
+  const [base, setBase] = useState(allowedBases.includes(defaultBase) ? defaultBase : allowedBases[0]);
   const [val, setVal] = useState(value ?? 0);
-  const [buttonTitle, setTitle] = useState(defaultBase == 10 ? "0d" : defaultBase == 16 ? "0x" : "0b");
 
   const min = rest.min != undefined ? Number(rest.min) : undefined;
   const max = rest.max != undefined ? Number(rest.max) : undefined;
@@ -109,7 +110,6 @@ const HexInput = ({ defaultBase = 10, floatingLabel, value = 0, inline = false, 
   const onSelectHandler: ComponentProps<typeof DropdownButton>["onSelect"] = (eventKey) => {
     const newBase = parseInt(eventKey ?? "10") as BaseOptions;
     setBase(newBase);
-    setTitle(newBase == 10 ? "0d" : newBase == 16 ? "0x" : "0b");
 
   }
 
@@ -168,16 +168,23 @@ const HexInput = ({ defaultBase = 10, floatingLabel, value = 0, inline = false, 
   }, [value]);
 
   const BaseSelector = (
-    <DropdownButton title={buttonTitle} onSelect={onSelectHandler} flip>
-      <Dropdown.Item eventKey={10} key="dec" active={base == 10}>
-        Decimal
-      </Dropdown.Item>
-      <Dropdown.Item eventKey={16} key="hex" active={base == 16}>
-        Hexadecimal
-      </Dropdown.Item>
-      <Dropdown.Item eventKey={2} key="bin" active={base == 2}>
-        Binary
-      </Dropdown.Item>
+    allowedBases.length == 1 ? <InputGroup.Text>{base == 10 ? "0d" : base == 16 ? "0x" : "0b"}</InputGroup.Text> :
+    <DropdownButton title={base == 10 ? "0d" : base == 16 ? "0x" : "0b"} onSelect={onSelectHandler} disabled={allowedBases.length == 1}>
+      {allowedBases.includes(10) &&
+        <Dropdown.Item eventKey={10} key="dec" active={base == 10}>
+          Decimal
+        </Dropdown.Item>
+      }
+      {allowedBases.includes(16) &&
+        <Dropdown.Item eventKey={16} key="hex" active={base == 16}>
+          Hexadecimal
+        </Dropdown.Item>
+      }
+      {allowedBases.includes(2) &&
+        <Dropdown.Item eventKey={2} key="bin" active={base == 2}>
+          Binary
+        </Dropdown.Item>
+      }
     </DropdownButton>
   )
 

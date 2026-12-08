@@ -6,8 +6,7 @@ import { InputGroup } from 'react-bootstrap';
 const meta = preview.meta({
   component: HexInput,
   args: {
-    value: 250,
-    defaultBase: 16
+    value: 250
   }
 });
 
@@ -28,7 +27,9 @@ export const Inline = meta.story({
   }
 });
 
-/** Because of the way the HexInput is rendered, it can't be wrapped in a FloatingLabel component as standard. Set the FloatingLabel property to provide one.  */
+/**
+ * Because of the way the HexInput is rendered, it can't be wrapped in a FloatingLabel component as normal. Set the FloatingLabel property to provide one.
+ */
 export const FloatingLabel = meta.story({
 
   args: {
@@ -46,8 +47,18 @@ export const MinMaxAndStep = meta.story({
   }
 });
 
-export const OnChangeHandler = meta.story({
+/** The Base options in the dropdown can be specified, if any are unwanted.
+ * If the defaultBase prop (which defaults to 16) is not included in the allowed Bases, it will be set to the first entry in the array.
+ */
+export const FilteredBase = meta.story({
   args: {
-    onChange: (event) => console.log("STORY CHANGE", event.target.value)
+    allowedBases: [10, 16]
   }
 });
+
+/** The dropdown is replaced with a label if there's only one base allowed */
+export const SingleBase = meta.story({
+  args: {
+    allowedBases: [2]
+  }
+})
