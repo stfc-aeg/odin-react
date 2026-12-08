@@ -25,7 +25,7 @@ export default defineMain({
     disableTelemetry: true
   },
   docs: {
-    docsMode: true,
+    docsMode: false,
   },
   features: {
     docgenServer: false

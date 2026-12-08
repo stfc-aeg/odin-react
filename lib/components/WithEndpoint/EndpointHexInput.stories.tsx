@@ -51,7 +51,9 @@ const meta = preview.meta({
 
 /** Default use of the Endpoint Hex Input.*/
 export const Default = meta.story({
-  args: {},
+  args: {
+    defaultBase: 10,
+  },
   play: async ({ args, canvas, userEvent }) => {
     const put = spyOn(args.endpoint, "put").mockName("endpoint.put");
     const input = canvas.getByRole("textbox");

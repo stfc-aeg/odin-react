@@ -6,7 +6,7 @@ import { type ArgType, type EndpointProps, useRequestHandler } from "./util";
 
 
 type EndpointHexInputProps<PreArgs extends ArgType, PostArgs extends ArgType, Tree extends Record<Extract<keyof Tree, string>, ParamTree>> =
-  EndpointProps<PreArgs, PostArgs, Tree> & Omit<HexInputProps, keyof EndpointProps<PreArgs, PostArgs, Tree>>;
+  EndpointProps<PreArgs, PostArgs, Tree> & HexInputProps;
 
 
 /**
